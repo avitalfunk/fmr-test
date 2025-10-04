@@ -1,0 +1,23 @@
+<div *ngIf="loading; else content">
+  <p><em>Loading user data...</em></p>
+</div>
+
+<ng-template #content>
+  <div *ngIf="selectedUser$ | async as user; else noUser">
+    <app-user-name></app-user-name>
+    <button (click)="addRandomOrder(user)">Add Order</button>
+
+    <h4>Orders:</h4>
+    <ul>
+      <li *ngFor="let order of user.orders">
+        Order #{{ order.id }} – Amount: {{ order.amount }}
+      </li>
+    </ul>
+
+    <app-user-total></app-user-total>
+  </div>
+
+  <ng-template #noUser>
+    <p>No user selected.</p>
+  </ng-template>
+</ng-template>

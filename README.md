@@ -1,59 +1,17 @@
-# FmrTest
+# FMR Angular + NgRx Test
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+The app simulates a simple user management dashboard. It includes two main screens: a Users List that shows a list of users and allows selecting, editing, adding and deleting users, and a User Orders page that displays the selected user’s orders and allows adding new orders. All data is managed globally via the NgRx Store so that the selected user and their orders remain in sync between screens.
 
-## Development server
+Main features include:
+- Add, edit, or delete users.
+- Select a user to view and manage their orders.
+- Display all orders for the selected user and update total amounts automatically.
+- Fully reactive state management using NgRx (actions, reducers, selectors).
+- Routing between `/users` and `/orders` pages, with automatic navigation on user selection.
 
-To start a local development server, run:
+The app is built with Angular 17+ using standalone components, NgRx for state management, RxJS for reactivity, and Vite as the dev server. Styling is implemented with pure CSS. Validation and error feedback are provided when editing users, and the UI uses a modal-based form for a smoother experience.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+To run locally:
+1. Install dependencies: `npm install`
+2. Start the dev server: `ng serve/npx ng serve`
+3. Open the browser at `http://localhost:4200`

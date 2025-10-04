@@ -1,0 +1,23 @@
+<div *ngIf="users$ | async as users">
+
+  <div class="user-list-header">
+    <h2>User List</h2>
+    <button (click)="addDummyUser(users)">Add User</button>
+  </div>
+
+
+  <ul>
+    <li *ngFor="let user of users$ | async">
+      <div class="user-info">
+        #{{ user.id }} – {{ user.name }}
+      </div>
+      <div class="user-actions">
+        <button class="select" (click)="onSelect(user.id)">Select</button>
+        <button class="edit" (click)="onEdit(user)">Edit</button>
+        <button class="delete" (click)="onDelete(user.id)">Delete</button>
+      </div>
+    </li>
+  </ul>
+
+  <app-user-edit *ngIf="editingUser" [user]="editingUser" (close)="closeEdit()"></app-user-edit>
+</div>

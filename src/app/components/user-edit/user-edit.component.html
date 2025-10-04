@@ -1,0 +1,17 @@
+<div class="edit-modal">
+  <div class="edit-card">
+    <h3>Edit User</h3>
+
+    <input [(ngModel)]="editName" (input)="validateName()" [class.invalid]="!isNameValid"
+      placeholder="Enter new name..." />
+
+    <div *ngIf="!isNameValid" class="error-message">
+      Name must be between 1 and 10 characters.
+    </div>
+
+    <div class="buttons">
+      <button (click)="onSave()" [disabled]="!isNameValid">Save</button>
+      <button class="cancel" (click)="onCancel()">Cancel</button>
+    </div>
+  </div>
+</div>
